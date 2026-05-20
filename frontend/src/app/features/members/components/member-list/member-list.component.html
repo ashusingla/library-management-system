@@ -1,0 +1,79 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1><i class="bi bi-people"></i> Members</h1>
+    <a class="btn btn-primary" routerLink="/members/new"><i class="bi bi-plus-lg"></i> Add Member</a>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <div class="row g-2 mb-3">
+        <div class="col-md-6">
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input class="form-control" placeholder="Search by name or email…" [formControl]="search" autocomplete="off" />
+          </div>
+        </div>
+      </div>
+
+      <app-loading-spinner [loading]="loading"></app-loading-spinner>
+
+      <div *ngIf="!loading">
+        <div *ngIf="members.length === 0" class="empty-state">
+          <i class="bi bi-person-x" style="font-size: 2rem;"></i>
+          <p class="mt-2 mb-0">No members found.</p>
+        </div>
+
+        <div class="table-responsive" *ngIf="members.length > 0">
+          <table class="table table-hover align-middle">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Joined</th>
+                <th class="text-end">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let m of members">
+                <td class="fw-medium">{{ m.name }}</td>
+                <td>{{ m.email }}</td>
+                <td>
+                  <span class="status-pill" [class.active]="m.status === 'ACTIVE'" [class.inactive]="m.status === 'INACTIVE'">
+                    {{ m.status }}
+                  </span>
+                </td>
+                <td>{{ m.createdAt | date: 'mediumDate' }}</td>
+                <td class="text-end">
+                  <a class="btn btn-sm btn-outline-secondary me-1" [routerLink]="['/members', m.id, 'edit']" title="Edit">
+                    <i class="bi bi-pencil"></i>
+                  </a>
+                  <button
+                    class="btn btn-sm"
+                    [class.btn-outline-success]="m.status === 'INACTIVE'"
+                    [class.btn-outline-warning]="m.status === 'ACTIVE'"
+                    (click)="toggleStatus(m)"
+                  >
+                    {{ m.status === 'ACTIVE' ? 'Deactivate' : 'Activate' }}
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <nav *ngIf="totalPages > 1" class="d-flex justify-content-between align-items-center mt-3">
+          <small class="text-muted">Showing page {{ page + 1 }} of {{ totalPages }} — {{ totalElements }} total</small>
+          <ul class="pagination pagination-sm mb-0">
+            <li class="page-item" [class.disabled]="page === 0">
+              <button class="page-link" (click)="changePage(page - 1)">Previous</button>
+            </li>
+            <li class="page-item" [class.disabled]="page >= totalPages - 1">
+              <button class="page-link" (click)="changePage(page + 1)">Next</button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+</div>

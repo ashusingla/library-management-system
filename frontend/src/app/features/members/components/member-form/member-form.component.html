@@ -1,0 +1,39 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>
+      <i class="bi" [class.bi-pencil-square]="isEdit" [class.bi-person-plus]="!isEdit"></i>
+      {{ isEdit ? 'Edit Member' : 'New Member' }}
+    </h1>
+  </div>
+
+  <app-loading-spinner [loading]="loading"></app-loading-spinner>
+
+  <div class="card shadow-sm" *ngIf="!loading">
+    <div class="card-body">
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Name <span class="text-danger">*</span></label>
+            <input class="form-control" formControlName="name" />
+            <app-field-error [control]="form.get('name')"></app-field-error>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Email <span class="text-danger">*</span></label>
+            <input type="email" class="form-control" formControlName="email" />
+            <app-field-error [control]="form.get('email')"></app-field-error>
+          </div>
+        </div>
+
+        <div class="mt-4 d-flex gap-2 justify-content-end">
+          <button type="button" class="btn btn-outline-secondary" (click)="cancel()" [disabled]="submitting">
+            Cancel
+          </button>
+          <button type="submit" class="btn btn-primary" [disabled]="submitting">
+            <span class="spinner-border spinner-border-sm me-2" *ngIf="submitting"></span>
+            {{ isEdit ? 'Save Changes' : 'Create Member' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
