@@ -1,0 +1,56 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1><i class="bi bi-arrow-left-right"></i> Issue Book</h1>
+    <a class="btn btn-outline-secondary" routerLink="/transactions">
+      <i class="bi bi-arrow-left"></i> Back to Transactions
+    </a>
+  </div>
+
+  <app-loading-spinner [loading]="loadingRefs" label="Loading books and members…"></app-loading-spinner>
+
+  <div class="card shadow-sm" *ngIf="!loadingRefs">
+    <div class="card-body">
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Book <span class="text-danger">*</span></label>
+            <select class="form-select" formControlName="bookId">
+              <option [ngValue]="null">— Select a book —</option>
+              <option *ngFor="let b of books" [ngValue]="b.id" [disabled]="b.availableCopies === 0">
+                {{ b.title }} ({{ b.isbn }}) — {{ b.availableCopies }}/{{ b.totalCopies }} available
+              </option>
+            </select>
+            <app-field-error [control]="form.get('bookId')"></app-field-error>
+            <div class="field-error" *ngIf="isOutOfStock">
+              No available copies for this book.
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Member <span class="text-danger">*</span></label>
+            <select class="form-select" formControlName="memberId">
+              <option [ngValue]="null">— Select an active member —</option>
+              <option *ngFor="let m of members" [ngValue]="m.id">
+                {{ m.name }} ({{ m.email }})
+              </option>
+            </select>
+            <app-field-error [control]="form.get('memberId')"></app-field-error>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Due Date</label>
+            <input type="date" class="form-control" formControlName="dueDate" />
+            <small class="form-text text-muted">Defaults to today + 14 days if left empty.</small>
+          </div>
+        </div>
+
+        <div class="mt-4 d-flex gap-2 justify-content-end">
+          <button type="submit" class="btn btn-primary" [disabled]="submitting || isOutOfStock">
+            <span class="spinner-border spinner-border-sm me-2" *ngIf="submitting"></span>
+            Issue Book
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

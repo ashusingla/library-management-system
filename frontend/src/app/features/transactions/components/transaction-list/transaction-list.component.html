@@ -1,0 +1,97 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1><i class="bi bi-clock-history"></i> Transactions</h1>
+    <a class="btn btn-primary" routerLink="/transactions/issue">
+      <i class="bi bi-plus-lg"></i> Issue Book
+    </a>
+  </div>
+
+  <div class="card shadow-sm mb-3">
+    <div class="card-body">
+      <form [formGroup]="filterForm" (ngSubmit)="applyFilters()" class="row g-2 align-items-end">
+        <div class="col-md-3">
+          <label class="form-label small text-muted">Filter by Member ID</label>
+          <input type="number" class="form-control" formControlName="memberId" placeholder="e.g. 1" />
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small text-muted">Filter by Book ID</label>
+          <input type="number" class="form-control" formControlName="bookId" placeholder="e.g. 2" />
+        </div>
+        <div class="col-md-auto">
+          <button type="submit" class="btn btn-outline-primary">Apply</button>
+          <button type="button" class="btn btn-link" (click)="clearFilters()">Clear</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <app-loading-spinner [loading]="loading"></app-loading-spinner>
+
+      <div *ngIf="!loading">
+        <div *ngIf="transactions.length === 0" class="empty-state">
+          <i class="bi bi-inboxes" style="font-size: 2rem;"></i>
+          <p class="mt-2 mb-0">No transactions to display.</p>
+        </div>
+
+        <div class="table-responsive" *ngIf="transactions.length > 0">
+          <table class="table table-hover align-middle">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Book</th>
+                <th>Member</th>
+                <th>Issued</th>
+                <th>Due</th>
+                <th>Returned</th>
+                <th>Status</th>
+                <th class="text-end">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let tx of transactions">
+                <td class="text-muted">#{{ tx.id }}</td>
+                <td>
+                  <div class="fw-medium">{{ tx.bookTitle }}</div>
+                  <small class="text-muted"><code>{{ tx.bookIsbn }}</code></small>
+                </td>
+                <td>
+                  <div>{{ tx.memberName }}</div>
+                  <small class="text-muted">{{ tx.memberEmail }}</small>
+                </td>
+                <td>{{ tx.issuedAt | date: 'mediumDate' }}</td>
+                <td>{{ tx.dueDate | date: 'mediumDate' }}</td>
+                <td>{{ tx.returnedAt ? (tx.returnedAt | date: 'mediumDate') : '—' }}</td>
+                <td>
+                  <span class="status-pill" [ngClass]="statusClass(tx.status)">{{ tx.status }}</span>
+                </td>
+                <td class="text-end">
+                  <button
+                    class="btn btn-sm btn-outline-success"
+                    *ngIf="isOpen(tx)"
+                    (click)="onReturn(tx)"
+                  >
+                    <i class="bi bi-arrow-return-left"></i> Return
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <nav *ngIf="totalPages > 1" class="d-flex justify-content-between align-items-center mt-3">
+          <small class="text-muted">Showing page {{ page + 1 }} of {{ totalPages }} — {{ totalElements }} total</small>
+          <ul class="pagination pagination-sm mb-0">
+            <li class="page-item" [class.disabled]="page === 0">
+              <button class="page-link" (click)="changePage(page - 1)">Previous</button>
+            </li>
+            <li class="page-item" [class.disabled]="page >= totalPages - 1">
+              <button class="page-link" (click)="changePage(page + 1)">Next</button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+</div>
