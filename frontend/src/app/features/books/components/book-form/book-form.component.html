@@ -1,0 +1,73 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>
+      <i class="bi" [class.bi-pencil-square]="isEdit" [class.bi-plus-square]="!isEdit"></i>
+      {{ isEdit ? 'Edit Book' : 'New Book' }}
+    </h1>
+  </div>
+
+  <app-loading-spinner [loading]="loading" label="Loading book…"></app-loading-spinner>
+
+  <div class="card shadow-sm" *ngIf="!loading">
+    <div class="card-body">
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="row g-3">
+          <div class="col-md-8">
+            <label class="form-label">Title <span class="text-danger">*</span></label>
+            <input class="form-control" formControlName="title" />
+            <app-field-error [control]="form.get('title')"></app-field-error>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">ISBN <span class="text-danger">*</span></label>
+            <input class="form-control" formControlName="isbn" placeholder="e.g. 978-0132350884" />
+            <app-field-error [control]="form.get('isbn')"></app-field-error>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Author <span class="text-danger">*</span></label>
+            <input class="form-control" formControlName="author" />
+            <app-field-error [control]="form.get('author')"></app-field-error>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Category</label>
+            <input class="form-control" formControlName="category" />
+            <app-field-error [control]="form.get('category')"></app-field-error>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Total Copies <span class="text-danger">*</span></label>
+            <input type="number" class="form-control" formControlName="totalCopies" min="0" />
+            <app-field-error [control]="form.get('totalCopies')"></app-field-error>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Available Copies <span class="text-danger">*</span></label>
+            <input type="number" class="form-control" formControlName="availableCopies" min="0" />
+            <app-field-error [control]="form.get('availableCopies')"></app-field-error>
+            <div class="field-error" *ngIf="availableExceedsTotal">
+              Available copies cannot exceed total copies.
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Shelf Location</label>
+            <input class="form-control" formControlName="shelfLocation" placeholder="e.g. A-1" />
+            <app-field-error [control]="form.get('shelfLocation')"></app-field-error>
+          </div>
+        </div>
+
+        <div class="mt-4 d-flex gap-2 justify-content-end">
+          <button type="button" class="btn btn-outline-secondary" (click)="cancel()" [disabled]="submitting">
+            Cancel
+          </button>
+          <button type="submit" class="btn btn-primary" [disabled]="submitting">
+            <span class="spinner-border spinner-border-sm me-2" *ngIf="submitting"></span>
+            {{ isEdit ? 'Save Changes' : 'Create Book' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
