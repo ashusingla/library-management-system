@@ -1,0 +1,73 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1><i class="bi bi-speedometer2"></i> Dashboard</h1>
+  </div>
+
+  <app-loading-spinner [loading]="loading"></app-loading-spinner>
+
+  <div *ngIf="!loading">
+    <div class="row g-3 mb-4">
+      <div class="col-sm-6 col-lg-3">
+        <div class="card shadow-sm border-0 h-100">
+          <div class="card-body">
+            <div class="text-muted small text-uppercase">Total Books</div>
+            <div class="display-6 fw-bold">{{ totalBooks }}</div>
+            <a class="stretched-link text-decoration-none" routerLink="/books">Manage books →</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card shadow-sm border-0 h-100">
+          <div class="card-body">
+            <div class="text-muted small text-uppercase">Total Members</div>
+            <div class="display-6 fw-bold">{{ totalMembers }}</div>
+            <a class="stretched-link text-decoration-none" routerLink="/members">Manage members →</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card shadow-sm border-0 h-100">
+          <div class="card-body">
+            <div class="text-muted small text-uppercase">Recently Issued</div>
+            <div class="display-6 fw-bold text-primary">{{ totalIssued }}</div>
+            <a class="stretched-link text-decoration-none" routerLink="/transactions">View transactions →</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card shadow-sm border-0 h-100">
+          <div class="card-body">
+            <div class="text-muted small text-uppercase">Recently Overdue</div>
+            <div class="display-6 fw-bold text-danger">{{ totalOverdue }}</div>
+            <a class="stretched-link text-decoration-none" routerLink="/transactions">Review →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h5 mb-0">Recent Activity</h2>
+          <a routerLink="/transactions/issue" class="btn btn-sm btn-primary">
+            <i class="bi bi-plus-lg"></i> Issue Book
+          </a>
+        </div>
+
+        <div *ngIf="recent.length === 0" class="empty-state">
+          <p class="mb-0 text-muted">No transactions yet.</p>
+        </div>
+
+        <ul class="list-group list-group-flush" *ngIf="recent.length > 0">
+          <li class="list-group-item d-flex justify-content-between align-items-center" *ngFor="let tx of recent">
+            <div>
+              <div class="fw-medium">{{ tx.bookTitle }}</div>
+              <small class="text-muted">{{ tx.memberName }} · issued {{ tx.issuedAt | date: 'mediumDate' }}</small>
+            </div>
+            <span class="status-pill" [ngClass]="tx.status.toLowerCase()">{{ tx.status }}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
