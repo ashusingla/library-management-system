@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: library-management-system
+  profiles:
+    active: dev
+  jpa:
+    open-in-view: false       # disable OSIV — forces explicit transactions, avoids lazy-load surprises
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          time_zone: UTC
+
+server:
+  port: 8080
+  error:
+    include-message: never    # GlobalExceptionHandler controls all error responses
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when-authorized
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+
+library:
+  loan:
+    default-days: 14
+  cors:
+    allowed-origins: http://localhost:4200
